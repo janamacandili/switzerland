@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Switzerland Showcase</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    h2 {
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand img {
+      height: 45px;
+      width: auto;
+    }
+
+    .nav-link {
+      color: white !important;
+      padding: 0.75rem 2rem !important;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #ff4d4d !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(60%);
+    }
+
+    .btn-discover {
+      background-color: #ff4d4d;
+      color: white;
+      border-radius: 25px;
+      padding: 10px 25px;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-discover:hover {
+      background-color: white;
+      color: #ff4d4d;
+    }
+
+    /* About Section */
+    .about-section {
+      position: relative;
+      margin-top: -80px;
+      border-radius: 25px;
+      padding: 60px 40px;
+      background: linear-gradient(135deg, #ffffff, #f7f9fc);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      animation: fadeUp 1s ease-in-out;
+    }
+
+    .about-section img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: b;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 14px;
+      margin-top: 80px;
+    }
+
+    /* Carousel Styling */
+    #destinationCarousel .carousel-item {
+      transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    }
+
+    #destinationCarousel img {
+      filter: brightness(95%);
+    }
+
+    #destinationCarousel .carousel-caption {
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 12px;
+      padding: 20px;
+      color: #000;
+      backdrop-filter: blur(4px);
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+    }
+
+    #destinationCarousel .carousel-caption:hover {
+      background: rgba(255, 255, 255, 0.85);
+      transition: background 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Overlay text container */
+    .overlay-description {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 15px;
+      padding: 25px;
+      color: #000;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .carousel-item {
+      transition: transform 0.45s ease-in-out, opacity 0.45s ease-in-out;
+    }
+
+    .animate-text {
+      transform: translateX(-25px);
+      opacity: 0;
+      transition: all 0.45s ease-in-out;
+    }
+
+    .carousel-item.active .animate-text {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    /* Prevent Bootstrap from auto-sliding */
+    #destinationCarousel {
+      --bs-carousel-transition-duration: 0.45s;
+    }
+
+    /* GALLERY SECTION */
+    .masonry-gallery {
+      column-count: 4;
+      column-gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      break-inside: avoid;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      border-radius: 16px;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.9);
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Fullscreen Modal Gallery */
+    .fullscreen-modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .fullscreen-modal.active {
+      display: flex;
+    }
+
+    .fullscreen-modal img {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+      transition: opacity 0.5s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      font-size: 36px;
+      color: white;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: #ff4d4d;
+    }
+
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      font-size: 30px;
+      padding: 10px 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .modal-nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .modal-prev {
+      left: 40px;
+    }
+
+    .modal-next {
+      right: 40px;
+    }
+
+    /* Photo Counter Style */
+    .photo-counter {
+      position: absolute;
+      bottom: 30px;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 14px;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.5px;
+      transition: opacity 0.3s ease;
+      opacity: 0.9;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .masonry-gallery {
+        column-count: 3;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .masonry-gallery {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .masonry-gallery {
+        column-count: 1;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container"> <a class="navbar-brand" href="#"> <img src="assets/swis_logo.png" alt="Switzerland Logo">
+      </a> <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"> <span
+          class="navbar-toggler-icon"></span> </button>
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <ul class="navbar-nav mx-auto text-center">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#top-destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero"> <video autoplay muted loop playsinline class="bg-video">
+      <source src="assets/switzerland_vid.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+      <h1 class="display-4 fw-bold">Explore the Wonders of Switzerland</h1>
+      <p class="lead">Where majestic mountains, serene lakes, and timeless villages await.</p> <a href="#about"
+        class="btn btn-discover mt-3">Discover More</a>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-5 bg-light">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet">
+
+    <div class="container">
+      <div class="container bg-white p-4 p-lg-5 rounded-4 shadow-sm">
+        <div class="row align-items-center g-5">
+          <!-- Left Image -->
+          <div class="col-lg-6">
+            <img src="assets/about_photo.jpg" alt="Switzerland Landscape" class="img-fluid rounded-4 w-100"
+              style="object-fit: cover; height: 450px;">
+          </div>
+
+          <!-- Right Text -->
+          <div class="col-lg-6 d-flex flex-column justify-content-center" style="font-family: 'Inter', sans-serif;">
+            <div>
+              <h3 class="fw-bold mb-4 text-uppercase" style="font-family: 'Poppins', sans-serif; font-weight: 700;">
+                About Switzerland
+              </h3>
+              <p class="text-muted" style="line-height: 1.8; text-align: justify; font-size: 1rem; font-weight: 600;">
+                Switzerland, in the heart of Europe, is famous for its stunning landscapes—snow-capped Alps,
+                crystal-clear lakes, and lush green valleys. Its cities, including Zurich, Geneva, and Bern,
+                combine modern innovation with historic charm, offering museums, medieval streets, and vibrant
+                markets. A multilingual country with German, French, Italian, and Romansh, Switzerland is known
+                for precision industries like watchmaking, fine chocolate, and finance. Outdoor adventures abound,
+                from skiing and hiking to scenic train journeys, while local cuisine delights with fondue, raclette,
+                and rösti. Blending natural beauty, culture, and innovation, Switzerland is a must-visit destination
+                for travelers seeking both adventure and relaxation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATION SECTION -->
+  <section id="top-destinations" class="py-5" style="background-color:#f9f9f9;">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet">
+
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="font-family: 'Poppins', sans-serif;">Top Destinations in Switzerland</h2>
+        <p class="text-muted" style="font-family: 'Inter', sans-serif; font-weight: 500;">Explore the most beautiful
+          spots around the Swiss Alps</p>
+      </div>
+
+      <div id="destinationCarousel" class="carousel slide" data-bs-ride="false">
+        <div class="carousel-inner">
+
+          <!-- Zermatt & Matterhorn -->
+          <div class="carousel-item active position-relative">
+            <img src="assets/zermatt.jpg" class="d-block w-100 rounded-4" alt="Zermatt"
+              style="height:500px; object-fit:cover;">
+            <div class="overlay-description animate-text" style="font-family: 'Inter', sans-serif;">
+              <small class="text-muted fst-italic" style="font-weight: 500;">Top attractions</small>
+              <h3 class="fw-bold mb-2" style="font-family: 'Poppins', sans-serif;">Zermatt & Matterhorn</h3>
+              <p class="text-muted small" style="font-weight: 500; line-height: 1.7;">
+                Home to the world-famous Matterhorn, Zermatt is a paradise for mountain lovers. This car-free Alpine
+                village offers skiing, hiking, and charming Swiss culture.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interlaken -->
+          <div class="carousel-item position-relative">
+            <img src="assets/interlaken.jpg" class="d-block w-100 rounded-4" alt="Interlaken"
+              style="height:500px; object-fit:cover;">
+            <div class="overlay-description animate-text" style="font-family: 'Inter', sans-serif;">
+              <small class="text-muted fst-italic" style="font-weight: 500;">Adventure capital</small>
+              <h3 class="fw-bold mb-2" style="font-family: 'Poppins', sans-serif;">Interlaken</h3>
+              <p class="text-muted small" style="font-weight: 500; line-height: 1.7;">
+                Nestled between Lake Thun and Lake Brienz, Interlaken is Switzerland’s adventure hub. Paraglide,
+                skydive, or cruise its turquoise waters.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lucerne -->
+          <div class="carousel-item position-relative">
+            <img src="assets/lucerne.jpg" class="d-block w-100 rounded-4" alt="Lucerne"
+              style="height:500px; object-fit:cover;">
+            <div class="overlay-description animate-text" style="font-family: 'Inter', sans-serif;">
+              <small class="text-muted fst-italic" style="font-weight: 500;">Cultural beauty</small>
+              <h3 class="fw-bold mb-2" style="font-family: 'Poppins', sans-serif;">Lucerne</h3>
+              <p class="text-muted small" style="font-weight: 500; line-height: 1.7;">
+                Lucerne blends medieval charm with natural beauty — stroll along Chapel Bridge, admire the Lion
+                Monument, or cruise Lake Lucerne.
+              </p>
+            </div>
+          </div>
+
+          <!-- Zurich -->
+          <div class="carousel-item position-relative">
+            <img src="assets/zurich.jpg" class="d-block w-100 rounded-4" alt="Zurich"
+              style="height:500px; object-fit:cover;">
+            <div class="overlay-description animate-text" style="font-family: 'Inter', sans-serif;">
+              <small class="text-muted fst-italic" style="font-weight: 500;">Modern charm</small>
+              <h3 class="fw-bold mb-2" style="font-family: 'Poppins', sans-serif;">Zurich</h3>
+              <p class="text-muted small" style="font-weight: 500; line-height: 1.7;">
+                Switzerland’s largest city offers world-class museums, luxury shopping, and a charming old town full of
+                cafés and history.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lauterbrunnen Valley -->
+          <div class="carousel-item position-relative">
+            <img src="assets/lauterbrunnen_valley.jpg" class="d-block w-100 rounded-4" alt="Lauterbrunnen Valley"
+              style="height:500px; object-fit:cover;">
+            <div class="overlay-description animate-text" style="font-family: 'Inter', sans-serif;">
+              <small class="text-muted fst-italic" style="font-weight: 500;">Nature escape</small>
+              <h3 class="fw-bold mb-2" style="font-family: 'Poppins', sans-serif;">Lauterbrunnen Valley</h3>
+              <p class="text-muted small" style="font-weight: 500; line-height: 1.7;">
+                Often called “the Valley of 72 Waterfalls,” Lauterbrunnen is a fairytale destination surrounded by
+                cliffs, meadows, and chalets.
+              </p>
+            </div>
+          </div>
+
+          <!-- Grindelwald -->
+          <div class="carousel-item position-relative">
+            <img src="assets/grindelwald.jpg" class="d-block w-100 rounded-4" alt="Grindelwald"
+              style="height:500px; object-fit:cover;">
+            <div class="overlay-description animate-text" style="font-family: 'Inter', sans-serif;">
+              <small class="text-muted fst-italic" style="font-weight: 500;">Alpine escape</small>
+              <h3 class="fw-bold mb-2" style="font-family: 'Poppins', sans-serif;">Grindelwald</h3>
+              <p class="text-muted small" style="font-weight: 500; line-height: 1.7;">
+                Set against the mighty Eiger mountain, Grindelwald is ideal for skiing, hiking, and scenic train rides —
+                true Swiss mountain life.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bern -->
+          <div class="carousel-item position-relative">
+            <img src="assets/bern.jpg" class="d-block w-100 rounded-4" alt="Bern"
+              style="height:500px; object-fit:cover;">
+            <div class="overlay-description animate-text" style="font-family: 'Inter', sans-serif;">
+              <small class="text-muted fst-italic" style="font-weight: 500;">Historic capital</small>
+              <h3 class="fw-bold mb-2" style="font-family: 'Poppins', sans-serif;">Bern</h3>
+              <p class="text-muted small" style="font-weight: 500; line-height: 1.7;">
+                Switzerland’s capital city is a UNESCO World Heritage Site filled with medieval towers, arcades, and the
+                famous Zytglogge Clock Tower.
+              </p>
+            </div>
+          </div>
+
+          <!-- Jungfraujoch -->
+          <div class="carousel-item position-relative">
+            <img src="assets/jungfraujoch.jpg" class="d-block w-100 rounded-4" alt="Jungfraujoch"
+              style="height:500px; object-fit:cover;">
+            <div class="overlay-description animate-text" style="font-family: 'Inter', sans-serif;">
+              <small class="text-muted fst-italic" style="font-weight: 500;">Top of Europe</small>
+              <h3 class="fw-bold mb-2" style="font-family: 'Poppins', sans-serif;">Jungfraujoch</h3>
+              <p class="text-muted small" style="font-weight: 500; line-height: 1.7;">
+                Reached by a scenic train, Jungfraujoch offers breathtaking alpine views, ice tunnels, and snow
+                adventures above the clouds.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel controls --> <button class="carousel-control-prev" type="button"
+          data-bs-target="#destinationCarousel" data-bs-slide="prev"
+          style="width:auto; top:50%; transform:translateY(-50%); left:auto; right:80px;"> <span
+            class="carousel-control-prev-icon" aria-hidden="true"
+            style="background-color:#000; border-radius:50%; padding:15px;"></span> <span
+            class="visually-hidden">Previous</span> </button> <button class="carousel-control-next" type="button"
+          data-bs-target="#destinationCarousel" data-bs-slide="next"
+          style="width:auto; top:50%; transform:translateY(-50%); right:20px;"> <span class="carousel-control-next-icon"
+            aria-hidden="true" style="background-color:#000; border-radius:50%; padding:15px;"></span> <span
+            class="visually-hidden">Next</span> </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section id="gallery" class="py-5 bg-light">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet">
+
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="font-family: 'Poppins', sans-serif;">Switzerland Gallery</h2>
+        <p class="text-muted" style="font-family: 'Inter', sans-serif; font-weight: 500;">
+          A glimpse of breathtaking views across the Swiss Alps
+        </p>
+      </div>
+      <div class="masonry-gallery">
+        <div class="gallery-item" data-gallery="interlaken">
+          <img src="assets/interlaken.jpg" alt="Interlaken">
+          <div class="overlay">Interlaken</div>
+        </div>
+        <div class="gallery-item" data-gallery="lucerne">
+          <img src="assets/lucerne.jpg" alt="Lucerne">
+          <div class="overlay">Lucerne</div>
+        </div>
+        <div class="gallery-item" data-gallery="zermatt">
+          <img src="assets/zermatt.jpg" alt="Zermatt">
+          <div class="overlay">Zermatt</div>
+        </div>
+        <div class="gallery-item" data-gallery="bern">
+          <img src="assets/bern.jpg" alt="Bern">
+          <div class="overlay">Bern</div>
+        </div>
+        <div class="gallery-item" data-gallery="grindelwald">
+          <img src="assets/grindelwald.jpg" alt="Grindelwald">
+          <div class="overlay">Grindelwald</div>
+        </div>
+        <div class="gallery-item" data-gallery="jungfraujoch">
+          <img src="assets/jungfraujoch.jpg" alt="Jungfraujoch">
+          <div class="overlay">Jungfraujoch</div>
+        </div>
+        <div class="gallery-item" data-gallery="zurich">
+          <img src="assets/zurich.jpg" alt="Zurich">
+          <div class="overlay">Zurich</div>
+        </div>
+        <div class="gallery-item" data-gallery="lauterbrunnen">
+          <img src="assets/lauterbrunnen_valley.jpg" alt="Lauterbrunnen">
+          <div class="overlay">Lauterbrunnen</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULLSCREEN MODAL -->
+    <div id="fullscreenModal" class="fullscreen-modal">
+      <span class="modal-close">&times;</span>
+      <button class="modal-nav modal-prev">&#10094;</button>
+      <img src="" alt="Gallery Image" id="modalImage">
+      <div id="photoCounter" class="photo-counter"></div> <!-- ✅ Added -->
+      <button class="modal-nav modal-next">&#10095;</button>
+    </div>
+
+      </section> <!-- end of GALLERY SECTION -->
+
+  <!-- FOOTER -->
+  <footer class="text-center text-white py-3" style="background-color: #111; margin-top: 0;">
+    <div class="container-fluid px-0">
+      <p class="mb-0" style="font-family: 'Inter', sans-serif; font-weight: 500;">
+        © 2025 Switzerland Showcase. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const destinationImages = {
+      interlaken: ["assets/interlaken.jpg", "assets/interlaken_1.jpg", "assets/interlaken_2.jpg", "assets/interlaken_3.jpg"],
+      lucerne: ["assets/lucerne.jpg", "assets/lucerne_1.jpg", "assets/lucerne_2.jpg", "assets/lucerne_3.jpg", "assets/lucerne_4.jpg"],
+      zermatt: ["assets/zermatt.jpg", "assets/zermatt_1.jpg", "assets/zermatt_2.jpg", "assets/zermatt_3.jpg", "assets/zermatt_4.jpg", "assets/zermatt_5.jpg"],
+      bern: ["assets/bern.jpg", "assets/bern_1.jpg", "assets/bern_2.jpg", "assets/bern_3.jpg"],
+      grindelwald: ["assets/grindelwald.jpg", "assets/grindelwald_1.jpg", "assets/grindelwald_2.jpg", "assets/grindelwald_3.jpg"],
+      jungfraujoch: ["assets/jungfraujoch.jpg", "assets/jungfraujoch_1.jpg", "assets/jungfraujoch_2.jpg", "assets/jungfraujoch_3.jpg"],
+      zurich: ["assets/zurich.jpg", "assets/zurich_1.jpg", "assets/zurich_2.jpg", "assets/zurich_3.jpg", "assets/zurich_4.jpg"],
+      lauterbrunnen: ["assets/lauterbrunnen_valley.jpg", "assets/lauterbrunnen_1.jpg", "assets/lauterbrunnen_2.jpg", "assets/lauterbrunnen_3.jpg", "assets/lauterbrunnen_4.jpg"]
+    };
+
+    const modal = document.getElementById("fullscreenModal");
+    const modalImg = document.getElementById("modalImage");
+    const closeBtn = document.querySelector(".modal-close");
+    const prevBtn = document.querySelector(".modal-prev");
+    const nextBtn = document.querySelector(".modal-next");
+    const photoCounter = document.getElementById("photoCounter");
+
+    let currentGallery = [];
+    let currentIndex = 0;
+
+    document.querySelectorAll(".gallery-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const galleryKey = item.getAttribute("data-gallery");
+        currentGallery = destinationImages[galleryKey] || [];
+        currentIndex = 0;
+        modal.classList.add("active");
+        modalImg.src = currentGallery[currentIndex];
+        updateCounter();
+      });
+    });
+
+    const updateImage = () => {
+      modalImg.style.opacity = 0;
+      setTimeout(() => {
+        modalImg.src = currentGallery[currentIndex];
+        modalImg.style.opacity = 1;
+        updateCounter();
+      }, 300);
+    };
+
+    const updateCounter = () => {
+      photoCounter.textContent = `${currentIndex + 1} / ${currentGallery.length}`;
+    };
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % currentGallery.length;
+      updateImage();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
+      updateImage();
+    });
+
+    closeBtn.addEventListener("click", () => modal.classList.remove("active"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("active");
+    });
+  </script>
+
+</body>
+</html>
